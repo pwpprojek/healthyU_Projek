@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center animate-fade-in absolute inset-0 z-50 w-full">
+    <div class="glass-panel p-8 rounded-2xl w-full max-w-md border-t border-sky-500/30">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-dumbbell text-sky-500 text-3xl"></i>
+                <span class="font-bold text-2xl tracking-wider">HEALTHY<span class="text-sky-500">U</span></span>
+            </div>
+            <p class="text-gray-400 text-sm">Build Your Body Shape Your Future</p>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="mb-4 p-3 rounded text-sm text-center {{ 'bg-red-500/20 text-red-300' if category == 'error' else 'bg-green-500/20 text-green-300' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form action="{{ url_for('login') }}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                <input type="email" name="email" class="w-full input-glass rounded-lg py-2.5 px-4" placeholder="mahasiswa@kampus.ac.id" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Password</label>
+                <input type="password" name="password" class="w-full input-glass rounded-lg py-2.5 px-4" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-sky-500/20">Masuk</button>
+        </form>
+        <div class="mt-6 text-center text-sm">
+            <span class="text-gray-500">Belum punya akun?</span>
+            <a href="{{ url_for('register') }}" class="text-sky-400 hover:underline">Daftar Sekarang</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+<h2 class="text-3xl font-bold mb-6">Tracking Nutrisi</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-1 space-y-6">
+        <div class="glass-panel p-6 rounded-2xl">
+            <h3 class="text-xl font-semibold mb-4 text-center">Ringkasan Kalori</h3>
+            <div class="flex justify-center mb-4 relative">
+                <svg class="w-40 h-40 transform -rotate-90">
+                    <circle cx="80" cy="80" r="70" stroke="currentColor" stroke-width="10" fill="transparent" class="text-gray-700" />
+                    <circle id="calorie-circle" cx="80" cy="80" r="70" stroke="currentColor" stroke-width="10" fill="transparent" stroke-dasharray="440" stroke-dashoffset="440" class="text-sky-500 transition-all duration-1000" />
+                </svg>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+                    <span id="total-cals-display" class="text-3xl font-bold block">{{ total_cals }}</span>
+                    <span class="text-xs text-gray-400">kkal</span>
+                </div>
+            </div>
+            <div class="text-center">
+                <label class="text-xs text-gray-500 block mb-1">Target Harian (kkal):</label>
+                <input type="number" id="calorie-goal-input" value="2500" class="w-24 bg-white/5 border border-white/20 rounded px-2 py-1 text-center text-sky-400 font-bold focus:outline-none focus:border-sky-500">
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-panel p-6 rounded-2xl lg:col-span-2 h-fit">
+        <h3 class="text-xl font-semibold mb-4">Catat Makanan</h3>
+        <form action="{{ url_for('add_food') }}" method="POST" class="flex flex-col sm:flex-row gap-4 mb-8">
+            <input type="text" name="food_name" placeholder="Nama Makanan" class="flex-grow input-glass rounded-lg px-4 py-3" required>
+            <input type="number" name="food_cals" placeholder="Kalori" class="w-full sm:w-32 input-glass rounded-lg px-4 py-3" required>
+            <button type="submit" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-6 rounded-lg transition shadow-lg"><i class="fa-solid fa-plus"></i></button>
+        </form>
+        <div class="space-y-3">
+            {% for f in foods %}
+            <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 border border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-sky-500/20 flex items-center justify-center text-sky-400 text-xs"><i class="fa-solid fa-utensils"></i></div>
+                    <span>{{ f.food_name }}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-bold">{{ f.calories }} kkal</span>
+                    <a href="{{ url_for('delete_food', id=f.id) }}" class="text-red-400 hover:text-red-500 p-2"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-500 text-sm border border-dashed border-white/10 rounded-lg">Belum ada makanan dicatat hari ini.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

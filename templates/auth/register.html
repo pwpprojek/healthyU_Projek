@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center animate-fade-in absolute inset-0 z-50 w-full">
+    <div class="glass-panel p-8 rounded-2xl w-full max-w-md border-t border-sky-500/30">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold">Buat Akun Baru</h2>
+            <p class="text-gray-400 text-sm">Build Your Body Shape Your Future</p>
+        </div>
+        <form action="{{ url_for('register') }}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Nama Lengkap</label>
+                <input type="text" name="name" class="w-full input-glass rounded-lg py-2.5 px-4" placeholder="Nama Panggilan" required>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Gender</label>
+                    <select name="gender" class="w-full input-glass rounded-lg py-2.5 px-4">
+                        <option value="" disabled selected>Pilih...</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Umur</label>
+                    <input type="number" name="age" class="w-full input-glass rounded-lg py-2.5 px-4" placeholder="Thn" required>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                <input type="email" name="email" class="w-full input-glass rounded-lg py-2.5 px-4" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Password</label>
+                <input type="password" name="password" class="w-full input-glass rounded-lg py-2.5 px-4" required>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg transition shadow-lg">Daftar</button>
+        </form>
+        <div class="mt-6 text-center text-sm">
+            <span class="text-gray-500">Sudah punya akun?</span>
+            <a href="{{ url_for('login') }}" class="text-sky-400 hover:underline">Masuk</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
